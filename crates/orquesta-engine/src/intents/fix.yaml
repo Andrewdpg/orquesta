@@ -1,0 +1,21 @@
+label: Fix
+description: Fix a defect from its symptom. First a test that reproduces it and fails, then the fix, then a fresh review.
+requires: tests
+fallback: build
+steps:
+  - name: tests
+    session: new
+    task: "Write a test that reproduces this symptom and fails now: {task}"
+    writes: [".", ".orquesta-instrument/"]
+    instrument: true
+  - name: author
+    session: new
+    task: "Fix this symptom so that the test passes: {task}"
+    writes: ["."]
+    measures: tests
+  - name: review
+    role: review
+    session: new
+    task: "Review the fix against the symptom: {task}"
+    shape: review
+    writes: [".orquesta-review/review/"]

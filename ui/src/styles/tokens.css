@@ -1,0 +1,82 @@
+/*
+  Every color, shadow and overlay of the UI lives in this file, light and dark side by side.
+  Nothing else under ui/src may write a color literal (tokens.test.ts fails if it does).
+  To change a color, change it here. To add a role, add it to BOTH blocks.
+  Names are roles, not looks. The per-project hue (--p, --p-f) comes from lib/color.ts.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --surface: #ffffff;
+  --surface-sunken: #f4f4f5;
+  --surface-raised: #eeeef0;
+  --border: #e4e4e7;
+  --border-strong: #d6d6da;
+
+  /* text */
+  --text: #111111;
+  --text-muted: #6b6b72;
+
+  /* action and status */
+  --accent: #ff5a1f;
+  --on-accent: #111111;
+  --danger: #b8321a;
+  --danger-bg: #fdeee6;
+  --warn: #7a4b00;
+  --warn-bg: #fff4d6;
+  --ok: #1a8f5a;
+  --ok-ink: #0f5132;
+  --ok-bg: #e6f6ec;
+
+  /* depth */
+  --overlay: rgba(0, 0, 0, 0.45);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-node: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.16);
+  --shadow-side: -8px 0 28px rgba(0, 0, 0, 0.14);
+
+  /* shape and type (not colors, but tokens all the same) */
+  --r-s: 8px; /* chips, tags, badges */
+  --r-m: 10px; /* buttons, inputs, segmented controls */
+  --r-l: 14px; /* cards, panels, popovers */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 120ms;
+  --t-base: 220ms;
+  --pad: clamp(16px, 4vw, 56px); /* page side padding */
+  --font-display: var(--font);
+  --font: "Inter Tight", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: #111113;
+  --surface-sunken: #1c1c20;
+  --surface-raised: #26262b;
+  --border: #2c2c32;
+  --border-strong: #3d3d45;
+
+  --text: #f2f2f3;
+  --text-muted: #a0a0a8;
+
+  --accent: #ff5a1f;
+  --on-accent: #111111;
+  --danger: #ff8a73;
+  --danger-bg: #3a1d17;
+  --warn: #f0c36a;
+  --warn-bg: #3a2e12;
+  --ok: #4cc38a;
+  --ok-ink: #7fd6a8;
+  --ok-bg: #14301f;
+
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --shadow-node: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --shadow-side: -8px 0 28px rgba(0, 0, 0, 0.6);
+}

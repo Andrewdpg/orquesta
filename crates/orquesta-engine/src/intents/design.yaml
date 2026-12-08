@@ -1,0 +1,9 @@
+label: Design
+description: Decide how to make a change before making it. The agent reads the project and writes the design (approach, what it touches, risks, open questions); nothing is written to the project.
+next: [build]
+steps:
+  - name: design
+    role: explore
+    session: new
+    task: "Read the project and design how to do this, without changing it. Write the design to `.orquesta-answer/answer.md`: the approach, the files and interfaces it touches, the risks, the order of the work and what is still open. Beside it, write the files you rely on: {task}"
+    writes: [".orquesta-answer/"]

@@ -1,0 +1,38 @@
+harness: claude
+model: claude-haiku-5-5
+task: Assemble the annual billing kit with tests
+max_cost_micro_usd: 12500000
+self_grown: 2
+stage: wait
+author_session: 7c1f2a90-author
+approval:
+  by: alice
+  unix: 1762000000
+  failing_baselines:
+    en: the documentation lint fails
+    es: falla el lint de documentación
+  unconfirmed:
+    - Is it invoiced in USD or COP?
+previous_approvals:
+  - by: alice
+    unix: 1761000000
+module: billing
+rejection:
+  reason: the currency edge-case test is missing
+  unix: 1761500000
+  stage: proposal
+  step: implement
+archived: true
+baselines:
+  state: not_met
+  reason:
+    en: two commands in red
+    es: dos comandos en rojo
+  unix: 1762100000
+preparation: true
+part_of:
+  - root: /home/person/projects/base
+    project: base-1
+    job: auth-base
+    seen: 1761900000
+up_to_date_unix: 1762200000

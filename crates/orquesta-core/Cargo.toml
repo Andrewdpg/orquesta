@@ -1,0 +1,24 @@
+[package]
+name = "orquesta-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+orquesta-macros = { path = "../orquesta-macros" }
+
+[features]
+# The house of one thread for integration tests: each test has its own (F8).
+test-support = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

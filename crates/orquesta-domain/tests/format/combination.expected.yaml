@@ -1,0 +1,123 @@
+steps:
+- name: survey
+  role: analyst
+  harness: claude
+  model: claude-haiku-5-5
+  session: new
+  task: Survey the annual billing rules
+  depends_on: []
+  writes:
+  - docs/billing
+  produces:
+  - docs/billing/requirements.md
+  context:
+  - /home/person/projects/base/docs
+  focus: currency and retry rules
+  decision: Q-1
+  freezes:
+  - docs/billing/requirements.md
+  before:
+  - name: compile
+    command: cargo check --workspace
+    wait: pass
+  after:
+  - name: lint
+    command: cargo clippy --workspace
+    wait: failure
+  - name: code-two
+    command: ./scripts/verify.sh
+    wait:
+      code: 2
+  shape: review
+- name: instrument-latency
+  role: engineer
+  harness: agy
+  model: gemini-flash
+  session: new
+  task: Prepare the instrument that measures the billing latency
+  depends_on:
+  - survey
+  writes:
+  - tests/latency
+  instrument: true
+  measures: billing-latency
+- name: measure-latency
+  role: engineer
+  harness: opencode
+  model: deepseek-v4-flash
+  session: author
+  task: Measure the latency with the cache turned off
+  depends_on:
+  - instrument-latency
+  decision: Q-2
+  shape: answer
+  measures: billing-latency
+  experiment: true
+  mutation: remove the cache
+- name: explore-approaches
+  harness: claude
+  model: claude-haiku-5-5
+  session: new
+  task: Explore billing paths
+  depends_on:
+  - survey
+  divergence:
+  - happy-path
+  - error-path
+- name: propose-areas
+  harness: claude
+  model: claude-haiku-5-5
+  session: new
+  task: Propose map areas
+  depends_on:
+  - survey
+  map_divergence:
+  - by-domain
+  - by-flow
+- name: merge-map
+  harness: claude
+  model: claude-haiku-5-5
+  session: new
+  task: Merge the area proposals
+  depends_on:
+  - propose-areas
+  writes:
+  - docs/billing
+  proposes_map: true
+- name: research-areas
+  harness: agy
+  model: gemini-flash
+  session: new
+  task: Research each area of the approved map
+  depends_on:
+  - merge-map
+  writes:
+  - docs/billing
+  researches: merge-map
+- name: propose-structure
+  harness: claude
+  model: claude-haiku-5-5
+  session: new
+  task: Propose the structure of the deliverable
+  depends_on:
+  - research-areas
+  writes:
+  - docs/billing
+  proposes_structure: true
+- name: write-delivery
+  harness: opencode
+  model: deepseek-v4-flash
+  session: author
+  task: Write the verified delivery against the structure
+  depends_on:
+  - propose-structure
+  writes:
+  - docs/billing
+  structure: propose-structure
+  deliverable: docs/billing/delivery.md
+- name: approve-delivery
+  depends_on:
+  - write-delivery
+  approves: write-delivery
+  freezes:
+  - docs/billing/delivery.md

@@ -1,0 +1,30 @@
+label: Build
+description: Make a change from a goal. An author writes it, a fresh session reviews it, and you approve it.
+options:
+  tdd:
+    label: Tests first
+    description: A test that fails before the change and passes after it is written first.
+steps:
+  - name: tests
+    when: tdd
+    session: new
+    task: "Write a test that expresses this goal and fails until it is met: {task}"
+    writes: [".", ".orquesta-instrument/"]
+    instrument: true
+  - name: author
+    unless: tdd
+    session: new
+    task: "{task}"
+    writes: ["."]
+  - name: author
+    when: tdd
+    session: new
+    task: "{task}"
+    writes: ["."]
+    measures: tests
+  - name: review
+    role: review
+    session: new
+    task: "Review the change against what was asked: {task}"
+    shape: review
+    writes: [".orquesta-review/review/"]

@@ -1,0 +1,8 @@
+# The tests (unit and integration) do not write orquesta's state to the data folder
+# of the person who runs them: they leave it in target/ (review 11, step 5).
+[env]
+ORQUESTA_HOME = { value = "target/orquesta-home-tests", relative = true }
+# Without a live server, the CLI starts one in the background (12b-5). In the tests the owner runs inside each
+# CLI while the command lasts (12b-6), in its test's home (F8): none leaves a stray server; the
+# `tests/client.rs` ones start one on purpose.
+ORQUESTA_LOCAL = "1"

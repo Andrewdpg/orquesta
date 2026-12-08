@@ -1,0 +1,82 @@
+name: system-design
+phase: design
+description: >
+  Technical design of a system, so that a team can plan and implement it
+  without asking again. It is read in parts: the README is the map.
+
+prefixes:
+  RF:    { format: "RF-{nn}",    name: Functional requirement }
+  RNF:   { format: "RNF-{nn}",   name: Non-functional requirement }
+  CU:    { format: "CU-{nn}",    name: Use case }
+  MSG:   { format: "MSG-{nn}",   name: Event or message }
+  PARAM: { format: "PARAM-{nn}", name: Configurable parameter }
+  DD:    { format: "DD-{nn}",    name: Design decision }
+  SUP:   { format: "SUP-{nn}",   name: Assumption }
+
+diagrams:
+  mermaid:  { mode: embedded,   validate: "mmdc -i {file} -o /tmp/orquesta-mermaid.svg" }
+  likec4:   { mode: reference, validate: "likec4 validate {file}" }
+  waycairn: { mode: reference, validate: "waycairn validate {file}" }
+
+types:
+  INDEX:
+    sections:
+      - { title: Audience and how to read it, guide: "What the reader must know beforehand and in which order to read the files." }
+      - { title: Naming, guide: "Each prefix (SUP included) with its meaning and an example." }
+      - { title: Document map, guide: "One line per file, with what it answers and its status." }
+      - { title: Traceability, guide: "Which RF each CU covers, which DD resolves each RNF and which SUP supports each assumption." }
+  REQUIREMENTS:
+    defines: [RF, RNF, CU]
+    sections:
+      - { title: Functional requirements, guide: "One per RF, with a verifiable acceptance criterion." }
+      - { title: Non-functional requirements, guide: "As quality scenarios (stimulus, environment, response, measure)." }
+      - { title: Use cases, guide: "Actor, main flow, alternative flows and the RF they cover.", diagram: required }
+  DOMAIN:
+    sections:
+      - { title: Model, guide: "Entities, aggregates and their invariants.", diagram: required }
+      - { title: States, guide: "Each state machine with its transitions and who triggers them.", diagram: required }
+      - { title: Rules and formulas, guide: "Each business rule with an example worked out by hand." }
+  EVENTS:
+    defines: [MSG]
+    sections:
+      - { title: Catalog, guide: "One per MSG, with its schema, who emits it and who consumes it." }
+      - { title: Sequences, guide: "The main flows, end to end.", diagram: required }
+      - { title: Failures, guide: "What happens if each message is lost, duplicated or late." }
+  ARCHITECTURE:
+    sections:
+      - { title: Context and containers, guide: "The system, its actors and the external services.", diagram: required }
+      - { title: Components, guide: "The responsibility of each one and its ports.", diagram: required }
+      - { title: Deployment, guide: "Where each piece runs and what connects it.", diagram: optional }
+  DATA:
+    defines: [PARAM]
+    sections:
+      - { title: Data model, guide: "Each table with columns, types, keys and indexes, and why it exists.", diagram: required }
+      - { title: Parameters, guide: "One per PARAM, with default value, range and who changes it." }
+  PRODUCTION:
+    defines: [SUP]
+    sections:
+      - { title: Lab shortcuts, guide: "What the test environment solved by shortcut (directly reachable router, no NAT, seeded data, no sign-up, the operator acting as owner) and how it changes in production." }
+      - { title: Operations, guide: "How to operate what the deployment shows: where secrets live, backups, updates without downtime, what is observed and what happens if a service goes down." }
+      - { title: Assumptions and owners, guide: "One per SUP, with who confirmed it, whether it is the real stakeholder or someone speaking for them, and whether it is final or pending confirmation. It is a summary of assumptions, not the raw rounds." }
+  DECISION:
+    name: "DD-{nn}-{slug}.md"
+    defines: [DD]
+    fields:
+      state: [proposed, accepted, replaced, discarded]
+      reason: text
+      replaces: [DD]
+    sections:
+      - { title: Context, guide: "What problem forced a decision and under which constraints." }
+      - { title: Decision, guide: "What was chosen and why, in full prose." }
+      - { title: Alternatives, guide: "Each discarded option, with its cost and why it lost." }
+      - { title: Consequences, guide: "What is gained, what is lost and what remains open." }
+
+structure:
+  - { file: README.md,              kind: INDEX }
+  - { file: 01-requirements.md,     kind: REQUIREMENTS }
+  - { file: 02-domain.md,           kind: DOMAIN }
+  - { file: 03-events.md,           kind: EVENTS }
+  - { file: 04-architecture.md,     kind: ARCHITECTURE }
+  - { file: 05-data.md,             kind: DATA }
+  - { file: 06-production.md,       kind: PRODUCTION }
+  - { dir: decisions/,              kind: DECISION, count: "1..*" }

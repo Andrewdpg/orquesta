@@ -1,0 +1,163 @@
+Accepts the on-disk version of the `Dockerfile` and of `services.yaml` (the ones that came with the repo or were edited by hand). Without `--yes`, it only shows them	Acepta la versión en disco del `Dockerfile` y de `services.yaml` (las que venían con el repositorio o se editaron a mano). Sin `--yes`, solo los muestra
+Accepts what is shown; without it, it is only shown	Acepta lo que se muestra; sin esto, sólo se muestra
+Address and port it listens on (default 127.0.0.1:8787)	Dirección y puerto donde escucha (por defecto 127.0.0.1:8787)
+Address and port the UI listens on (default 127.0.0.1:8787)	Dirección y puerto donde escucha la UI (por defecto 127.0.0.1:8787)
+Adds new steps to the combination	Añade pasos nuevos a la combinación
+Answer with a text	Responder con un texto
+Approved job the structure comes from	Tarea aprobada de la que sale la estructura
+Approved step of the job	Paso aprobado de la tarea
+Approves the combination or the output of a step	Aprueba la combinación o la salida de un paso
+Block until it is answered	Bloquear hasta que se responda
+Catches up with changes from its origins	Se pone al día con los cambios de sus orígenes
+Checks the job's baselines	Revisa las bases de la tarea
+Checks the shape of a deliverable	Comprueba la forma de un entregable
+Closes a job	Cierra una tarea
+Confirm in the project instead of the user	Confirmar en el proyecto en vez del usuario
+Confirms an offered template	Confirma una plantilla ofrecida
+Confirms the plan's models that the policy asks to confirm	Confirma los modelos del plan que la política pide confirmar
+Continues with the step the job asks for	Continúa con el paso que pide la tarea
+Copies a role into the catalog, with its reason	Copia un rol al catálogo, con su motivo
+Copies this machine's old credential into the store	Copia la credencial antigua de esta máquina al almacén
+Cost cap in USD for the whole job (cumulative across launches, not per launch); it must be positive	Tope de costo en USD para toda la tarea (acumulado entre lanzamientos, no por lanzamiento); tiene que ser positivo
+Creates a job and launches its author	Crea una tarea y lanza a su autor
+Decides an open question	Decide una pregunta abierta
+Decision (Q-n) that justifies the fix	Decisión (Q-n) que justifica la corrección
+Delegate the decision	Delegar la decisión
+Deliverable to check	Entregable que se verifica
+Runs AI coding agents on your project, with review and approval gates	Ejecuta agentes de código sobre tu proyecto, con compuertas de revisión y aprobación
+Directories where the author can write, separated by commas	Directorios donde el autor puede escribir, separados por coma
+Directory with the workspace.yaml to open; without it, the one in the current folder if it has one. If the server is already running, it opens it there	Directorio con workspace.yaml que se abre; sin esto, el de la carpeta actual si lo tiene. Si el servidor ya corre, lo abre en ése
+Do not open the browser	No abrir el navegador
+Does not allow write actions	No permite acciones de escritura
+Edits a job's plan in your editor, or replaces it with a `@file`	Edita el plan de una tarea en tu editor, o lo reemplaza con un `@archivo`
+Extracts a template from a structure	Extrae una plantilla a partir de una estructura
+File to write the configuration to	Archivo donde dejar la configuración
+File with the verdict	Archivo con el veredicto
+Fixes the review findings	Corrige los hallazgos de la revisión
+Free label to group jobs	Etiqueta libre para agrupar tareas
+Harness that runs the step: claude, opencode or agy	Arnés que corre el paso: claude, opencode u agy
+How many agents run at once	Cuántos agentes corren a la vez
+Incident that justifies the role	Incidente que justifica el rol
+Install in the project instead of the user	Instalar en el proyecto en vez del usuario
+JSON output for another program	Salida JSON para otro programa
+Job identifier	Identificador de la tarea
+Jobs it is part of, separated by commas: `id` or `id@project`	Tareas de las que parte, separadas por coma: `id` o `id@proyecto`
+Language of the messages: `en` or `es`. Without it: `language` in the config, then `LANG`, then English	Idioma de los mensajes: `en` o `es`. Sin él: `language` en la configuración, luego `LANG`, luego inglés
+Leave an assumption with a text	Dejar un supuesto con un texto
+Leaves a proposal instead of running; accepts `@file`	Deja una propuesta en vez de correr; acepta `@archivo`
+Leaves a proposal written from an intent template (`build`, `design`, `fix`, `investigate` or your own in .orquesta/intents/); launches nothing	Deja una propuesta escrita desde una plantilla de intención (`build`, `design`, `fix`, `investigate` o las tuyas en .orquesta/intents/); no lanza nada
+An option of the intent, such as `tdd` for `build`; repeat the flag or separate with commas	Una opción de la intención, como `tdd` en `build`; repite la bandera o sepárlas con comas
+Level of the block: short, partial or free	Nivel del bloqueo: short, partial o free
+Links a job to the other jobs it is part of	Vincula una tarea con las otras tareas de las que forma parte
+Lists a job's decisions	Lista las decisiones de una tarea
+Lists or imports roles	Lista o importa roles
+Lists the roles available in the system	Lista los roles disponibles en el sistema
+Lists, extracts or confirms templates	Lista, extrae o confirma plantillas
+Marks the rejected permissions as seen	Da por vistos los permisos rechazados
+Message for the agent; by default, what the job asks for	Mensaje para el agente; por defecto, lo que pide la tarea
+Message for the author; by default, the findings	Mensaje para el autor; por defecto, los hallazgos
+Module label; without it, the label is removed	Etiqueta de módulo; sin esto, lo quita
+Name of the role	Nombre del rol
+Name of the service	Nombre del servicio
+Name of the template	Nombre de la plantilla
+Open question (Q-n)	Pregunta abierta (Q-n)
+Opens the author's session interactively, to talk to it before reviewing	Abre la sesión del autor de forma interactiva, para hablarle antes de revisar
+Path of the project	Ruta del proyecto
+Port the UI listens on	Puerto donde escucha la UI
+Prepares the project environment	Prepara el entorno del proyecto
+Proposes an environment for the project	Propone un entorno para el proyecto
+Proposes the combination from a file	Propone la combinación a partir de un archivo
+Read-only files or directories, separated by commas	Archivos o directorios de solo lectura, separados por coma
+Reads a judge's verdict	Lee el veredicto de un juez
+Reason for the pause	Motivo de la pausa
+Reason for the rejection	Motivo del rechazo
+Recreates a service	Recrea un servicio
+Rejects the output of a step	Rechaza la salida de un paso
+Removes the harness's credential from the store	Elimina la credencial del arnés del almacén
+Requests a pause for a job	Solicita una pausa para una tarea
+Requires token authentication on every /api/* route, even on loopback	Exige autenticación por token en todas las rutas /api/* incluso en loopback
+Research the question with an agent	Investigar la pregunta con un agente
+Researches a question with an agent	Investiga una pregunta con un agente
+Restores the state of the services	Restaura el estado de los servicios
+Resumes a paused job	Reanuda una tarea pausada
+Reviews the author's output	Revisa la salida del autor
+Runs the approved combination	Ejecuta la combinación aprobada
+Runs the command in this process, without the server (also `ORQUESTA_LOCAL=1`)	Ejecuta el comando en este proceso, sin el servidor (también `ORQUESTA_LOCAL=1`)
+Save in the project instead of the user	Guardar en el proyecto en vez del usuario
+Serves the workspace UI	Sirve la UI del workspace
+Sets or removes the module label	Establece o quita la etiqueta del módulo
+Shows the changes pending commit	Muestra los cambios pendientes de commit
+Shows the orquesta API token and exits	Muestra el token de la API de orquesta y sale
+Shows the project id	Muestra el id del proyecto
+Shows the state of the jobs	Muestra el estado de las tareas
+Shows the state of the services	Muestra el estado de los servicios
+Shows the steps that are running	Muestra los pasos que se están ejecutando
+Shows the workspace	Muestra el workspace
+Shows what is waiting for a decision	Muestra lo que espera una decisión
+Shows, connects, tests or disconnects the providers of each harness	Muestra, conecta, prueba o desconecta los proveedores de cada arnés
+Signs in: the login runs in a container and is kept in the installation's store	Inicia sesión: el login se ejecuta en un contenedor y se guarda en el almacén de la instalación
+Starts it detached from the terminal, with its output in its log, and returns	Lo arranca separado de la terminal, con la salida en su log, y vuelve
+Starts the services	Inicia los servicios
+Starts, stops or queries the services	Inicia, detiene o consulta los servicios
+Stops the services	Detiene los servicios
+Structure the template comes from	Estructura de la que procede la plantilla
+Template that defines the shape	Plantilla que define la forma
+Tests the credential with a minimal request	Prueba la credencial con una solicitud mínima
+Tests the preparation proposal	Prueba la propuesta de preparación
+The agent's model; without it, the one in the global config	Modelo del agente; sin esto, el de la config global
+The installation's server, without opening the browser. With `--background`, detached from the terminal	El servidor de la instalación, sin abrir el navegador. Con `--background`, desvinculado de la terminal
+The project's identity (`.orquesta/project.yaml`)	La identidad del proyecto (`.orquesta/project.yaml`)
+The request; accepts `@file`	El pedido; acepta `@archivo`
+The task; with `--plan`, the one the agent uses to propose. Accepts `@file`	La tarea; con `--plan`, la que usa el agente para proponer. Acepta `@archivo`
+This folder is a copy of another project: it gets its own id, with its own state, volume and services kept separate	Esta carpeta es una copia de otro proyecto: recibe su propio id, con su estado, volumen y servicios separados
+What to look at; accepts `@file`	Qué mirar; acepta `@archivo`
+Writes a harness's configuration	Escribe la configuración de un arnés
+Writes the Claude configuration	Escribe la configuración de Claude
+`@file` with the combination	`@archivo` con la combinación
+`@file` with the plan; without it, $EDITOR opens	`@archivo` con el plan; sin él, se abre $EDITOR
+opencode provider: opencode-go, opencode or openrouter	Proveedor de opencode: opencode-go, opencode u openrouter
+Creates a git worktree on this branch next to the main repo and creates the job there; the module defaults to the branch	Crea un worktree de git en esta rama junto al repo principal y crea ahí la tarea; el módulo es la rama si no se da otro
+The commit a new branch starts from; without it, the main repo's HEAD	El commit del que sale una rama nueva; sin esto, el HEAD del repo principal
+The project's git worktrees, each a project of its own	Los worktrees de git del proyecto, cada uno un proyecto propio
+Creates a git worktree on a branch next to the main repo, with its own project id, and adds it to the open workspaces that declare this project	Crea un worktree de git en una rama junto al repo principal, con su propio id de proyecto, y lo agrega a los workspaces abiertos que declaran este proyecto
+The branch; it is created if it does not exist	La rama; se crea si no existe
+Launches a writer even if other jobs left unapproved changes in this folder's tree	Lanza un escritor aunque otras tareas hayan dejado cambios sin aprobar en el árbol de esta carpeta
+Keep as is: the already linked origins take their current approval as seen, without running anything	Conservar como está: los orígenes ya enlazados toman su aprobación actual como vista, sin correr nada
+Paths the job may change; repeat the flag for each one	Rutas que la tarea puede cambiar; repite la opción por cada una
+Paths the job must not change; repeat the flag for each one	Rutas que la tarea no debe cambiar; repite la opción por cada una
+Paths the job may read but not change; repeat the flag for each one	Rutas que la tarea puede leer pero no cambiar; repite la opción por cada una
+Sets what the job covers: paths in, out, and read-only context	Define lo que cubre la tarea: rutas dentro, fuera y de contexto de solo lectura.
+The question is out of scope: it closes without an answer	La pregunta está fuera de alcance: se cierra sin respuesta
+Open question (Q-n) that is out of scope; repeat the flag for each one	Pregunta abierta (Q-n) fuera de alcance; repite la opción por cada una
+Sets the scope and closes the listed questions as out of scope	Define el alcance y cierra las preguntas indicadas como fuera de alcance.
+Step whose report is kept as it is; repeat the flag for each one	Paso cuyo informe se mantiene tal como está; repite la opción por cada uno
+Keeps the reports of the listed steps as they are under the current scope	Mantiene como están los informes de los pasos indicados bajo el alcance actual.
+Accepts the red of a baseline check for a job: it is not judged	Acepta el rojo de una prueba de las bases para una tarea: no se juzga.
+Name of the baseline check, as in baselines.yaml	Nombre de la prueba de las bases, como en baselines.yaml.
+Pause the job, with the reason, if the project has no checks to verify it with	Pausa la tarea, con el motivo, si el proyecto no tiene comprobaciones con las que verificarlo.
+Why the red is accepted	Por qué se acepta el rojo.
+Take the acceptance back: the check is judged again	Retira la aceptación: la prueba se vuelve a juzgar.
+Changes the job's harness (claude, opencode or agy) for this and later steps	Cambia el arnés de la tarea (claude, opencode u agy) para este paso y los siguientes
+Changes the job's model for this and later steps; with a new harness and no model, the configured default	Cambia el modelo de la tarea para este paso y los siguientes; con un arnés nuevo y sin modelo, el predeterminado de la config
+Gives a job more reviews after it ran out of the ones it is allowed	Da más revisiones a una tarea que agotó las que se le permiten
+How many more reviews to allow	Cuántas revisiones más permitir
+Why more reviews are allowed	Por qué se permiten más revisiones
+Directory with a workspace.yaml: shows the jobs of every project it declares, from any folder	Carpeta con un workspace.yaml: muestra las tareas de cada proyecto que declara, desde cualquier carpeta
+Proposes `workspace.yaml` from the git repos under a folder	Propone `workspace.yaml` a partir de los repos git de una carpeta
+Folder with the repos	Carpeta con los repos
+Name of the workspace; by default, the folder's	Nombre del workspace; por defecto, el de la carpeta
+Writes workspace.yaml; without it, it is only shown	Escribe workspace.yaml; sin esto, solo se muestra
+Gives an approved or closed job back to correct it	Devuelve una tarea aprobada o cerrada para corregirla
+Why it is reopened	Por qué se reabre
+The folders and files outside the project that every job of it may read (read-only). Without flags it lists them	Las carpetas y archivos fuera del proyecto que puede leer cualquier tarea de él (solo lectura). Sin opciones los lista.
+Adds a folder or file outside the project	Agrega una carpeta o archivo fuera del proyecto
+Removes one from the list	Quita uno de la lista
+Creates the jobs of a journey template, each with the plan of its intent and starting from the previous one. It launches nothing	Crea las tareas de una plantilla de recorrido, cada una con el plan de su intención y partiendo del anterior. No lanza nada
+Template in .orquesta/chains/ (its file name without .yaml)	Plantilla de .orquesta/chains/ (el nombre del archivo sin .yaml)
+What the journey is for: it goes where the template says `{task}`. Accepts `@file`	Para qué es el recorrido: va donde la plantilla dice `{task}`. Acepta `@archivo`
+Prefix of the jobs' ids, <name>-<job>; without it, one is made from the task	Prefijo de los ids de las tareas, <nombre>-<tarea>; sin él, se hace uno desde la tarea
+A label to group the jobs by; it links nothing	Una etiqueta para agrupar las tareas; no enlaza nada
+A job of this project the journey continues: its first job starts from it	Una tarea de este proyecto que el recorrido continúa: su primera tarea parte de ella
+Create a git worktree named after the journey and the jobs in it	Crea un worktree de git con el nombre del recorrido y las tareas en él
+Agent harness for the jobs; default from the config	Arnés de las tareas; por defecto el de la configuración
+Model for the jobs; default from the config	Modelo de las tareas; por defecto el de la configuración

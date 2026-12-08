@@ -1,0 +1,24 @@
+[package]
+name = "orquesta-presentation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+orquesta-core = { path = "../orquesta-core" }
+orquesta-domain = { path = "../orquesta-domain", features = ["ts"] }
+orquesta-engine = { path = "../orquesta-engine", features = ["ts"] }
+orquesta-views = { path = "../orquesta-views" }
+
+[dev-dependencies]
+orquesta-core = { path = "../orquesta-core", features = ["test-support"] }
+orquesta-store = { path = "../orquesta-store", features = ["test-support"] }
+orquesta-env = { path = "../orquesta-env" }
+tempfile.workspace = true
+
+[lints]
+workspace = true

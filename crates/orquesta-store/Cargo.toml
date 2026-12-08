@@ -1,0 +1,26 @@
+[package]
+name = "orquesta-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+orquesta-macros = { path = "../orquesta-macros" }
+thiserror.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+orquesta-domain = { path = "../orquesta-domain" }
+orquesta-core = { path = "../orquesta-core" }
+
+[features]
+# Helpers so that the tests of other crates build the state by hand.
+test-support = ["orquesta-core/test-support"]
+
+[dev-dependencies]
+tempfile.workspace = true
+orquesta-core = { path = "../orquesta-core", features = ["test-support"] }
+
+[lints]
+workspace = true

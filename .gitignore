@@ -1,0 +1,21 @@
+__pycache__/
+target/
+.orquesta/jobs/
+.orquesta/approvals.jsonl
+.orquesta-divergence/
+.orquesta-map/
+.orquesta-research/
+.orquesta-review/
+.superpowers/
+.claude/worktrees/
+ui/node_modules/
+ui/.vite/
+
+*:Zone.Identifier
+crates/orquesta/.orquesta/
+
+# Built by `npm --prefix ui run build`; the server embeds it (crates/orquesta-http/build.rs checks it exists).
+crates/orquesta/ui/dist/
+
+# Tool output
+ui/.vitest/

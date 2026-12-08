@@ -1,0 +1,16 @@
+too-many-lines-threshold = 80
+disallowed-methods = [
+  { path = "core::result::Result::ok", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::unwrap_or", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::unwrap_or_default", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::unwrap_or_else", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::is_ok", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::is_err", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::is_ok_and", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::is_err_and", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::map_or", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::map_or_else", reason = "drops the error: name why with `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::err", reason = "drops the error or the value without naming it (`r.err().is_none()` is an `is_ok`): use `match` or `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::iter", reason = "drops the error or the value without naming it (`r.err().is_none()` is an `is_ok`): use `match` or `Discardable::discard(Discard::..)`" },
+  { path = "core::result::Result::iter_mut", reason = "drops the error or the value without naming it (`r.err().is_none()` is an `is_ok`): use `match` or `Discardable::discard(Discard::..)`" },
+]

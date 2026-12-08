@@ -1,0 +1,82 @@
+- id: Q-1
+  question: In which currency is the annual plan billed?
+  level: short
+  options:
+  - USD
+  - COP
+  depends: invoicing
+  is_discovered: current price list of the base project
+  step: survey
+  mark: open
+  unix: 1762000000
+  history: []
+- id: Q-2
+  question: Are billing retries idempotent?
+  level: partial
+  options: []
+  depends: billing-retries
+  answers: step measure-latency
+  step: implement
+  mark: assumption
+  decision: yes, with an idempotency key
+  why: the provider documents the Idempotency-Key header
+  by: orquesta
+  unix: 1762010000
+  fix_pending_unix: 1762020000
+  history:
+  - mark: open
+    unix: 1762000100
+  - mark: assumption
+    decision: yes, with an idempotency key
+    by: orquesta
+    unix: 1762010000
+    level: partial
+- id: Q-3
+  question: What happens to the PDF receipt?
+  level: free
+  options: []
+  depends: presentation
+  step: propose-structure
+  mark: answered
+  decision: it is generated when the billing closes
+  why: meets the audit requirement
+  by: alice
+  unix: 1762030000
+  continue_pending_unix: 1762030500
+  history:
+  - mark: answered
+    decision: it is generated when the billing closes
+    by: alice
+    unix: 1762030000
+    level: free
+- id: Q-4
+  question: How long do we keep failed attempts?
+  level: short
+  options:
+  - 30 days
+  - 90 days
+  depends: retention
+  is_discovered: project retention policy
+  step: discover-q-4
+  mark: delegated
+  unix: 1762040000
+  history: []
+- id: Q-5
+  question: Is the old webhook kept?
+  level: partial
+  options: []
+  depends: integration
+  answers: step write-delivery
+  step: write-delivery
+  mark: researched
+  decision: yes, until March
+  by: orquesta
+  unix: 1762050000
+  history:
+  - mark: delegated
+    by: alice
+    unix: 1762045000
+  - mark: researched
+    decision: yes, until March
+    by: orquesta
+    unix: 1762050000

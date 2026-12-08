@@ -1,0 +1,29 @@
+[package]
+name = "orquesta-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+orquesta-macros = { path = "../orquesta-macros" }
+thiserror.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+orquesta-store = { path = "../orquesta-store" }
+orquesta-domain = { path = "../orquesta-domain" }
+orquesta-env = { path = "../orquesta-env" }
+orquesta-core = { path = "../orquesta-core" }
+ts-rs = { workspace = true, optional = true }
+
+[features]
+ts = ["dep:ts-rs", "orquesta-domain/ts", "orquesta-env/ts"]
+
+[dev-dependencies]
+orquesta-core = { path = "../orquesta-core", features = ["test-support"] }
+orquesta-store = { path = "../orquesta-store", features = ["test-support"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

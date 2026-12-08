@@ -1,0 +1,34 @@
+[package]
+name = "orquesta"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "orquesta"
+path = "src/main.rs"
+
+[dependencies]
+thiserror.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+orquesta-domain = { path = "../orquesta-domain" }
+orquesta-env = { path = "../orquesta-env" }
+orquesta-http = { path = "../orquesta-http" }
+orquesta-owner = { path = "../orquesta-owner" }
+orquesta-engine = { path = "../orquesta-engine" }
+orquesta-views = { path = "../orquesta-views" }
+orquesta-presentation = { path = "../orquesta-presentation" }
+orquesta-core = { path = "../orquesta-core" }
+orquesta-macros = { path = "../orquesta-macros" }
+
+[dev-dependencies]
+orquesta-store = { path = "../orquesta-store", features = ["test-support"] }
+orquesta-core = { path = "../orquesta-core", features = ["test-support"] }
+tempfile.workspace = true
+serde-saphyr.workspace = true
+
+[lints]
+workspace = true

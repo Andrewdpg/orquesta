@@ -1,0 +1,23 @@
+label: Investigate
+description: Look into something outside the project or an open question. Orquesta maps the areas, you approve the map, then one agent per area researches it quoting sources. Nothing is written to the project.
+next: [design, build]
+steps:
+  - name: ideas
+    role: explore
+    session: new
+    task: "Explore what needs to be researched for this question: {task}"
+    map_divergence: [actors, risks, dependencies]
+  - name: map
+    role: explore
+    session: new
+    task: "Merge the proposals into a research map for: {task}"
+    writes: [".orquesta-map/"]
+    proposes_map: true
+  - name: approve-map
+    approves: map
+  - name: research
+    role: explore
+    session: new
+    task: "Research each area of the approved map, with sources: {task}"
+    writes: [".orquesta-research/"]
+    researches: map
